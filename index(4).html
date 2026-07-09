@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nosso Sonho da Casa Própria</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%0A%20%20%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%23eef7ff%22/%3E%0A%20%20%3Ctext%20x%3D%2250%22%20y%3D%2268%22%20font-size%3D%2264%22%20text-anchor%3D%22middle%22%3E%F0%9F%8F%A0%3C/text%3E%0A%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #eef7ff;
+      --bg-2: #f8fbff;
+      --card: rgba(255, 255, 255, 0.88);
+      --card-solid: #ffffff;
+      --primary: #3d95d8;
+      --primary-dark: #1d5f99;
+      --primary-soft: #d9ecff;
+      --primary-extra-soft: #f1f8ff;
+      --gold: #e8c86c;
+      --text: #233244;
+      --muted: #68798a;
+      --danger: #d66b7a;
+      --success: #4fae85;
+      --line: #d9ecff;
+      --shadow: 0 18px 45px rgba(31, 95, 153, 0.13);
+      --shadow-soft: 0 10px 28px rgba(31, 95, 153, 0.09);
+      --radius: 26px;
+      --radius-small: 18px;
+      --transition: 0.28s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(61, 149, 216, 0.30), transparent 31%),
+        radial-gradient(circle at 88% 10%, rgba(137, 201, 255, 0.38), transparent 28%),
+        radial-gradient(circle at bottom, rgba(232, 200, 108, 0.20), transparent 30%),
+        linear-gradient(180deg, var(--bg), var(--bg-2));
+      padding: 18px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.55) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.55) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.18), transparent 65%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .app-shell {
+      animation: fadeIn 0.55s ease both;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(234,246,255,0.94));
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(61, 149, 216, 0.20);
+      margin-bottom: 18px;
+      backdrop-filter: blur(12px);
+    }
+
+    header::after {
+      content: "🏡";
+      position: absolute;
+      right: 28px;
+      bottom: -28px;
+      font-size: 120px;
+      opacity: 0.055;
+      transform: rotate(-8deg);
+    }
+
+    .settings-button {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--primary-dark);
+      border: 1px solid rgba(61, 149, 216, 0.20);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.18rem;
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+      z-index: 3;
+    }
+
+    .settings-button:hover {
+      transform: translateY(-2px) rotate(16deg);
+      background: #ffffff;
+      box-shadow: 0 16px 32px rgba(31, 95, 153, 0.15);
+    }
+
+    .title-area {
+      max-width: 760px;
+      position: relative;
+      z-index: 2;
+      padding-right: 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      background: rgba(217, 236, 255, 0.70);
+      color: var(--primary-dark);
+      border: 1px solid rgba(61, 149, 216, 0.15);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 5vw, 2.8rem);
+      color: var(--primary-dark);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .phrase {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(61, 149, 216, 0.18);
+      border-left: 5px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 18px;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(31, 95, 153, 0.06);
+    }
+
+    .love-card {
+      background: linear-gradient(135deg, #fff8fb, #eef8ff);
+      border: 1px solid rgba(61, 149, 216, 0.20);
+      box-shadow: 0 14px 34px rgba(31, 95, 153, 0.10);
+      border-radius: 22px;
+      padding: 18px;
+      margin: 16px 0 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .love-card::before,
+    .love-card::after {
+      content: "❤️";
+      position: absolute;
+      opacity: 0.10;
+      font-size: 54px;
+      pointer-events: none;
+    }
+
+    .love-card::before {
+      left: 18px;
+      top: 5px;
+    }
+
+    .love-card::after {
+      right: 18px;
+      bottom: 0;
+    }
+
+    .love-card p {
+      position: relative;
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: clamp(1rem, 3.8vw, 1.34rem);
+      line-height: 1.45;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 18px;
+    }
+
+    .summary-card {
+      background: rgba(255, 255, 255, 0.82);
+      padding: 15px;
+      border-radius: 20px;
+      border: 1px solid rgba(61, 149, 216, 0.14);
+      box-shadow: 0 10px 24px rgba(31, 95, 153, 0.06);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .summary-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(31, 95, 153, 0.11);
+    }
+
+    .summary-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 7px;
+      font-weight: 700;
+    }
+
+    .summary-card strong {
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+    }
+
+    .progress-wrap {
+      background: #dcecff;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 18px;
+      position: relative;
+      box-shadow: inset 0 2px 6px rgba(31, 95, 153, 0.09);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #3d95d8, #89c9ff, #e8c86c);
+      border-radius: 999px;
+      transition: width 0.55s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: translateX(-100%);
+      animation: shine 2.4s ease infinite;
+    }
+
+    .progress-text {
+      text-align: center;
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .message {
+      background: linear-gradient(135deg, #ffffff, #f2f9ff);
+      padding: 16px 18px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+      color: var(--primary-dark);
+      font-weight: 800;
+      border: 1px solid rgba(61, 149, 216, 0.15);
+      animation: slideUp 0.5s ease both;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 20px 2px 12px;
+    }
+
+    .section-title h2 {
+      color: var(--primary-dark);
+      font-size: clamp(1.25rem, 4vw, 1.65rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .stages {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .stage {
+      background: var(--card);
+      border-radius: 23px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(61, 149, 216, 0.15);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      animation: fadeIn 0.45s ease both;
+    }
+
+    .stage:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(31, 95, 153, 0.13);
+      border-color: rgba(61, 149, 216, 0.28);
+    }
+
+    .stage-header {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 18px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      color: inherit;
+    }
+
+    .stage-main-info {
+      display: grid;
+      gap: 10px;
+    }
+
+    .stage-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stage-title {
+      color: var(--primary-dark);
+      font-size: 1.04rem;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .stage-compact-percent {
+      color: var(--primary-dark);
+      background: var(--primary-extra-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .stage-chevron {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: var(--primary-extra-soft);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-dark);
+      font-size: 1.1rem;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .stage.expanded .stage-chevron {
+      transform: rotate(180deg);
+      background: var(--primary-soft);
+    }
+
+    .stage-content {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        max-height 0.46s ease,
+        opacity 0.28s ease,
+        transform 0.34s ease;
+    }
+
+    .stage.expanded .stage-content {
+      max-height: 820px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stage-inner {
+      padding: 0 18px 18px;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      line-height: 1.45;
+      background: rgba(241, 248, 255, 0.78);
+      border: 1px solid var(--line);
+      padding: 12px;
+      border-radius: 16px;
+    }
+
+    .stage-values {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .value-box {
+      background: #f3f9ff;
+      border: 1px solid #d9ecff;
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .value-box span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 800;
+    }
+
+    .value-box strong {
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .stage-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    button,
+    label.import-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-weight: 900;
+      transition:
+        transform 0.16s ease,
+        opacity 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+      background: var(--primary);
+      color: white;
+      font-size: 0.91rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    button:hover,
+    label.import-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+      box-shadow: 0 10px 22px rgba(31, 95, 153, 0.17);
+    }
+
+    button:active,
+    label.import-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .secondary {
+      background: #2f7db8;
+    }
+
+    .gold {
+      background: var(--gold);
+      color: #3b2d0b;
+    }
+
+    .danger {
+      background: var(--danger);
+    }
+
+    .light {
+      background: #eef7ff;
+      color: var(--primary-dark);
+      border: 1px solid #cfe7ff;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 36, 58, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 30;
+      backdrop-filter: blur(7px);
+    }
+
+    .modal.open {
+      display: flex;
+      animation: fadeIn 0.22s ease both;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(61, 149, 216, 0.16);
+      border-radius: 25px;
+      padding: 22px;
+      box-shadow: 0 28px 72px rgba(13, 48, 82, 0.25);
+      animation: modalIn 0.26s ease both;
+    }
+
+    .modal-box h3 {
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 900;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cfe7ff;
+      background: #f8fbff;
+      border-radius: 15px;
+      outline: none;
+      font-size: 1rem;
+      color: var(--text);
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(61, 149, 216, 0.12);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    .settings-modal .modal-box {
+      max-width: 390px;
+    }
+
+    .settings-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .settings-list button,
+    .settings-list label.import-btn {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 13px 14px;
+      border-radius: 17px;
+    }
+
+    .settings-note {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin: 28px 0 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes shine {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      55%, 100% {
+        transform: translateX(100%);
+      }
+    }
+
+    @media (max-width: 840px) {
+      body {
+        padding: 12px;
+      }
+
+      header {
+        padding: 22px;
+      }
+
+      .summary {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stage-values {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stage-actions {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      header {
+        padding: 20px 16px;
+      }
+
+      .settings-button {
+        top: 14px;
+        right: 14px;
+      }
+
+      .title-area {
+        padding-right: 42px;
+      }
+
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-card {
+        padding: 13px;
+      }
+
+      .section-title {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .stage-header {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .stage-chevron {
+        width: 100%;
+      }
+
+      .stage-title-row {
+        align-items: flex-start;
+      }
+
+      .stage-values,
+      .stage-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-actions {
+        flex-direction: column-reverse;
+      }
+
+      .modal-actions button {
+        width: 100%;
+      }
+
+      .love-card {
+        padding: 16px 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container app-shell">
+    <header>
+      <button class="settings-button" onclick="openSettingsModal()" title="Configurações" aria-label="Abrir configurações">
+        ⚙️
+      </button>
+
+      <div class="title-area">
+        <div class="eyebrow">✨ Planejamento do nosso lar</div>
+        <h1>Nosso Sonho da Casa Própria</h1>
+        <p class="subtitle">
+          Acompanhe, etapa por etapa, o dinheiro guardado para construir esse sonho com calma,
+          planejamento e fé.
+        </p>
+
+        <div class="phrase">“Rumo ao sonho da casa própria, se Deus quiser.”</div>
+
+        <div class="love-card">
+          <p>Que nosso futuro seja, eu, você e o Senhor Jesus na nossa casinha ❤️</p>
+        </div>
+      </div>
+
+      <section class="summary">
+        <div class="summary-card">
+          <span>Objetivo total</span>
+          <strong id="totalGoal">R$ 0,00</strong>
+        </div>
+        <div class="summary-card">
+          <span>Já guardado</span>
+          <strong id="totalSaved">R$ 0,00</strong>
+        </div>
+        <div class="summary-card">
+          <span>Ainda falta</span>
+          <strong id="totalRemaining">R$ 0,00</strong>
+        </div>
+        <div class="summary-card">
+          <span>Progresso geral</span>
+          <strong id="totalPercent">0%</strong>
+        </div>
+      </section>
+
+      <div class="progress-wrap" title="Progresso geral">
+        <div class="progress-bar" id="mainProgress"></div>
+      </div>
+      <div class="progress-text" id="mainProgressText">0% do sonho concluído</div>
+    </header>
+
+    <div class="message" id="motivationalMessage"></div>
+
+    <div class="section-title">
+      <div>
+        <h2>Etapas da construção</h2>
+        <p>Clique em uma etapa para ver detalhes e registrar valores.</p>
+      </div>
+    </div>
+
+    <section class="stages" id="stages"></section>
+
+    <footer>
+      Cada real guardado é um tijolo nesse sonho. ✨
+    </footer>
+  </main>
+
+  <!-- Modal de edição/adicionar/remover -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <h3 id="modalTitle">Editar etapa</h3>
+
+      <div class="field" id="nameField">
+        <label>Nome da etapa</label>
+        <input type="text" id="stageName" />
+      </div>
+
+      <div class="field" id="descField">
+        <label>Descrição</label>
+        <textarea id="stageDesc"></textarea>
+      </div>
+
+      <div class="field">
+        <label id="valueLabel">Valor</label>
+        <input type="number" id="modalValue" min="0" step="0.01" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="light" onclick="closeModal()">Cancelar</button>
+        <button onclick="confirmModal()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de configurações -->
+  <div class="modal settings-modal" id="settingsModal">
+    <div class="modal-box">
+      <h3>⚙️ Configurações</h3>
+      <p class="settings-note">
+        Área reservada para backup e manutenção dos dados do planejamento.
+      </p>
+
+      <div class="settings-list">
+        <button onclick="exportJSON()" class="secondary">💾 Exportar JSON</button>
+        <button onclick="exportTXT()" class="gold">📄 Exportar TXT</button>
+        <label for="importFile" class="import-btn">📥 Importar Backup</label>
+        <input type="file" id="importFile" accept=".json,.txt" onchange="importBackup(event)" />
+        <button onclick="resetAll()" class="danger">🧹 Resetar Tudo</button>
+        <button onclick="closeSettingsModal()" class="light">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "sonhoCasaPropria_v1";
+
+    const defaultStages = [
+      {
+        name: "🧱 Murar o lote",
+        desc: "Primeira etapa antes da construção da casa.",
+        estimated: 14000,
+        saved: 0
+      },
+      {
+        name: "📐 Documentação e projeto",
+        desc: "Projeto, documentação e taxas iniciais da obra.",
+        estimated: 2500,
+        saved: 0
+      },
+      {
+        name: "🏗️ Fundação e preparação da base",
+        desc: "Base inicial para receber a construção do studio.",
+        estimated: 8000,
+        saved: 0
+      },
+      {
+        name: "🧱 Alvenaria",
+        desc: "Levantamento das paredes e estrutura básica.",
+        estimated: 10000,
+        saved: 0
+      },
+      {
+        name: "🏠 Telhado com fibrocimento e estrutura",
+        desc: "Cobertura simples com telha de fibrocimento.",
+        estimated: 7000,
+        saved: 0
+      },
+      {
+        name: "⬜ Forro PVC",
+        desc: "Forro simples para melhorar conforto e acabamento.",
+        estimated: 2000,
+        saved: 0
+      },
+      {
+        name: "💡 Elétrica básica",
+        desc: "Pontos de luz, tomadas e quadro elétrico básico.",
+        estimated: 3500,
+        saved: 0
+      },
+      {
+        name: "🚿 Hidráulica e esgoto",
+        desc: "Instalação de água, esgoto e pontos hidráulicos.",
+        estimated: 4000,
+        saved: 0
+      },
+      {
+        name: "🚽 Banheiro simples completo",
+        desc: "Vaso, lavatório, chuveiro, registros e acabamento básico.",
+        estimated: 6500,
+        saved: 0
+      },
+      {
+        name: "🎨 Piso, revestimentos e pintura",
+        desc: "Acabamento simples para deixar a casa pronta para morar.",
+        estimated: 8000,
+        saved: 0
+      },
+      {
+        name: "🚪 Portas, janelas e acabamentos finais",
+        desc: "Fechamento, ajustes finais e detalhes de acabamento.",
+        estimated: 11000,
+        saved: 0
+      }
+    ];
+
+    let stages = loadData();
+    let modalMode = null;
+    let selectedIndex = null;
+    let expandedIndex = null;
+
+    function formatBRL(value) {
+      return Number(value || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(Math.max(value, min), max);
+    }
+
+    function cloneDefaultStages() {
+      return JSON.parse(JSON.stringify(defaultStages));
+    }
+
+    function normalizeStage(stage) {
+      return {
+        name: String(stage.name || "Etapa"),
+        desc: String(stage.desc || ""),
+        estimated: Number(stage.estimated || 0),
+        saved: Number(stage.saved || 0)
+      };
+    }
+
+    function loadData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return cloneDefaultStages();
+
+      try {
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed)) return cloneDefaultStages();
+        return parsed.map(normalizeStage);
+      } catch {
+        return cloneDefaultStages();
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stages));
+    }
+
+    function getTotals() {
+      const estimated = stages.reduce((sum, s) => sum + Number(s.estimated || 0), 0);
+      const saved = stages.reduce((sum, s) => sum + Number(s.saved || 0), 0);
+      const remaining = Math.max(estimated - saved, 0);
+      const percent = estimated > 0 ? clamp((saved / estimated) * 100, 0, 100) : 0;
+
+      return { estimated, saved, remaining, percent };
+    }
+
+    function getStagePercent(stage) {
+      const estimated = Number(stage.estimated || 0);
+      const saved = Number(stage.saved || 0);
+      return estimated > 0 ? clamp((saved / estimated) * 100, 0, 100) : 0;
+    }
+
+    function getMotivationalMessage(percent) {
+      if (percent >= 100) return "Glória a Deus! O objetivo financeiro foi alcançado. O sonho está pronto para sair do papel. 🏡✨";
+      if (percent >= 75) return "Você está muito perto da casa própria. Continue firme, o sonho está tomando forma. 🙏";
+      if (percent >= 50) return "Metade do caminho já foi vencida. Com planejamento e paciência, a conquista se aproxima.";
+      if (percent >= 25) return "Cada real guardado é um tijolo nesse sonho. Você já saiu do começo.";
+      if (percent > 0) return "Todo começo pequeno pode se tornar uma grande conquista.";
+      return "Comece registrando o primeiro valor guardado. O sonho começa com o primeiro passo.";
+    }
+
+    function renderSummary() {
+      const totals = getTotals();
+
+      document.getElementById("totalGoal").textContent = formatBRL(totals.estimated);
+      document.getElementById("totalSaved").textContent = formatBRL(totals.saved);
+      document.getElementById("totalRemaining").textContent = formatBRL(totals.remaining);
+      document.getElementById("totalPercent").textContent = `${totals.percent.toFixed(1)}%`;
+
+      document.getElementById("mainProgress").style.width = `${totals.percent}%`;
+      document.getElementById("mainProgressText").textContent = `${totals.percent.toFixed(1)}% do sonho concluído`;
+      document.getElementById("motivationalMessage").textContent = getMotivationalMessage(totals.percent);
+    }
+
+    function renderStages() {
+      const container = document.getElementById("stages");
+      container.innerHTML = "";
+
+      stages.forEach((stage, index) => {
+        const estimated = Number(stage.estimated || 0);
+        const saved = Number(stage.saved || 0);
+        const percent = getStagePercent(stage);
+        const remaining = Math.max(estimated - saved, 0);
+        const isExpanded = expandedIndex === index;
+
+        const article = document.createElement("article");
+        article.className = `stage ${isExpanded ? "expanded" : ""}`;
+        article.style.animationDelay = `${Math.min(index * 0.035, 0.28)}s`;
+
+        article.innerHTML = `
+          <button class="stage-header" onclick="toggleStage(${index})" aria-expanded="${isExpanded}">
+            <div class="stage-main-info">
+              <div class="stage-title-row">
+                <div class="stage-title">${stage.name}</div>
+                <div class="stage-compact-percent">${percent.toFixed(1)}%</div>
+              </div>
+
+              <div class="progress-wrap" title="Progresso da etapa">
+                <div class="progress-bar" style="width: ${percent}%"></div>
+              </div>
+            </div>
+
+            <span class="stage-chevron">⌄</span>
+          </button>
+
+          <div class="stage-content">
+            <div class="stage-inner">
+              <p class="desc">${stage.desc || ""}</p>
+
+              <div class="stage-values">
+                <div class="value-box">
+                  <span>Valor estimado</span>
+                  <strong>${formatBRL(estimated)}</strong>
+                </div>
+                <div class="value-box">
+                  <span>Valor guardado</span>
+                  <strong>${formatBRL(saved)}</strong>
+                </div>
+                <div class="value-box">
+                  <span>Ainda falta</span>
+                  <strong>${formatBRL(remaining)}</strong>
+                </div>
+                <div class="value-box">
+                  <span>Progresso</span>
+                  <strong>${percent.toFixed(1)}%</strong>
+                </div>
+              </div>
+
+              <div class="stage-actions">
+                <button onclick="openAddModal(${index}); event.stopPropagation();">➕ Adicionar</button>
+                <button onclick="openRemoveModal(${index}); event.stopPropagation();" class="secondary">➖ Remover</button>
+                <button onclick="openEditModal(${index}); event.stopPropagation();" class="gold">✏️ Editar</button>
+                <button onclick="resetStage(${index}); event.stopPropagation();" class="danger">🔄 Resetar</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(article);
+      });
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderStages();
+      saveData();
+    }
+
+    function toggleStage(index) {
+      expandedIndex = expandedIndex === index ? null : index;
+      renderStages();
+    }
+
+    function openSettingsModal() {
+      document.getElementById("settingsModal").classList.add("open");
+    }
+
+    function closeSettingsModal() {
+      document.getElementById("settingsModal").classList.remove("open");
+    }
+
+    function openModal(mode, index) {
+      modalMode = mode;
+      selectedIndex = index;
+
+      const stage = stages[index];
+
+      document.getElementById("modal").classList.add("open");
+      document.getElementById("stageName").value = stage.name;
+      document.getElementById("stageDesc").value = stage.desc || "";
+      document.getElementById("modalValue").value = "";
+
+      const nameField = document.getElementById("nameField");
+      const descField = document.getElementById("descField");
+      const valueLabel = document.getElementById("valueLabel");
+      const title = document.getElementById("modalTitle");
+
+      if (mode === "add") {
+        title.textContent = "Adicionar valor";
+        nameField.style.display = "none";
+        descField.style.display = "none";
+        valueLabel.textContent = "Valor a adicionar";
+      }
+
+      if (mode === "remove") {
+        title.textContent = "Remover valor";
+        nameField.style.display = "none";
+        descField.style.display = "none";
+        valueLabel.textContent = "Valor a remover";
+      }
+
+      if (mode === "edit") {
+        title.textContent = "Editar etapa";
+        nameField.style.display = "block";
+        descField.style.display = "block";
+        valueLabel.textContent = "Valor estimado da etapa";
+        document.getElementById("modalValue").value = stage.estimated;
+      }
+
+      setTimeout(() => document.getElementById("modalValue").focus(), 80);
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+      modalMode = null;
+      selectedIndex = null;
+    }
+
+    function openAddModal(index) {
+      openModal("add", index);
+    }
+
+    function openRemoveModal(index) {
+      openModal("remove", index);
+    }
+
+    function openEditModal(index) {
+      openModal("edit", index);
+    }
+
+    function confirmModal() {
+      const value = Number(document.getElementById("modalValue").value || 0);
+
+      if (selectedIndex === null || !stages[selectedIndex]) return;
+
+      if (value < 0 || Number.isNaN(value)) {
+        alert("Informe um valor válido.");
+        return;
+      }
+
+      if (modalMode === "add") {
+        stages[selectedIndex].saved += value;
+      }
+
+      if (modalMode === "remove") {
+        stages[selectedIndex].saved = Math.max(stages[selectedIndex].saved - value, 0);
+      }
+
+      if (modalMode === "edit") {
+        stages[selectedIndex].name = document.getElementById("stageName").value.trim() || stages[selectedIndex].name;
+        stages[selectedIndex].desc = document.getElementById("stageDesc").value.trim();
+        stages[selectedIndex].estimated = value;
+      }
+
+      closeModal();
+      renderAll();
+    }
+
+    function resetStage(index) {
+      const confirmReset = confirm("Deseja zerar o valor guardado desta etapa?");
+      if (!confirmReset) return;
+
+      stages[index].saved = 0;
+      renderAll();
+    }
+
+    function resetAll() {
+      const confirmReset = confirm("Deseja apagar todos os dados salvos e voltar ao padrão inicial?");
+      if (!confirmReset) return;
+
+      localStorage.removeItem(STORAGE_KEY);
+      stages = cloneDefaultStages();
+      expandedIndex = null;
+      closeSettingsModal();
+      renderAll();
+    }
+
+    function exportJSON() {
+      const data = JSON.stringify(stages, null, 2);
+      downloadFile(data, "backup-sonho-casa-propria.json", "application/json");
+    }
+
+    function exportTXT() {
+      const totals = getTotals();
+      const jsonBackup = JSON.stringify(stages, null, 2);
+
+      let text = "PLANEJAMENTO FINANCEIRO - SONHO DA CASA PRÓPRIA\n";
+      text += "Rumo ao sonho da casa própria, se Deus quiser.\n";
+      text += "Que nosso futuro seja, eu, você e o Senhor Jesus na nossa casinha ❤️\n\n";
+      text += `Objetivo total: ${formatBRL(totals.estimated)}\n`;
+      text += `Já guardado: ${formatBRL(totals.saved)}\n`;
+      text += `Ainda falta: ${formatBRL(totals.remaining)}\n`;
+      text += `Progresso geral: ${totals.percent.toFixed(1)}%\n\n`;
+      text += "ETAPAS:\n\n";
+
+      stages.forEach((stage, index) => {
+        const percent = getStagePercent(stage);
+        text += `${index + 1}. ${stage.name}\n`;
+        text += `Descrição: ${stage.desc || "-"}\n`;
+        text += `Valor estimado: ${formatBRL(stage.estimated)}\n`;
+        text += `Valor guardado: ${formatBRL(stage.saved)}\n`;
+        text += `Progresso: ${percent.toFixed(1)}%\n`;
+        text += "-----------------------------\n";
+      });
+
+      text += "\n\n--- DADOS PARA IMPORTAÇÃO ---\n";
+      text += jsonBackup;
+      text += "\n--- FIM DOS DADOS PARA IMPORTAÇÃO ---\n";
+
+      downloadFile(text, "backup-sonho-casa-propria.txt", "text/plain");
+    }
+
+    function downloadFile(content, filename, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = filename;
+      link.click();
+
+      URL.revokeObjectURL(url);
+    }
+
+    function extractBackupData(text) {
+      const trimmed = text.trim();
+
+      try {
+        return JSON.parse(trimmed);
+      } catch {
+        const startMarker = "--- DADOS PARA IMPORTAÇÃO ---";
+        const endMarker = "--- FIM DOS DADOS PARA IMPORTAÇÃO ---";
+        const start = trimmed.indexOf(startMarker);
+        const end = trimmed.indexOf(endMarker);
+
+        if (start === -1 || end === -1 || end <= start) {
+          throw new Error("Arquivo sem dados importáveis.");
+        }
+
+        const jsonText = trimmed
+          .slice(start + startMarker.length, end)
+          .trim();
+
+        return JSON.parse(jsonText);
+      }
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+
+      reader.onload = function(e) {
+        try {
+          const imported = extractBackupData(e.target.result);
+
+          if (!Array.isArray(imported)) {
+            alert("Arquivo inválido. Importe um backup exportado pelo sistema.");
+            return;
+          }
+
+          const valid = imported.every(item =>
+            typeof item.name === "string" &&
+            typeof item.estimated !== "undefined" &&
+            typeof item.saved !== "undefined"
+          );
+
+          if (!valid) {
+            alert("O backup não possui o formato esperado.");
+            return;
+          }
+
+          stages = imported.map(normalizeStage);
+          expandedIndex = null;
+
+          renderAll();
+          closeSettingsModal();
+          alert("Backup importado com sucesso!");
+        } catch {
+          alert("Não foi possível importar. Use um arquivo JSON ou TXT exportado por este sistema.");
+        }
+
+        event.target.value = "";
+      };
+
+      reader.readAsText(file);
+    }
+
+    document.getElementById("modal").addEventListener("click", function(event) {
+      if (event.target.id === "modal") closeModal();
+    });
+
+    document.getElementById("settingsModal").addEventListener("click", function(event) {
+      if (event.target.id === "settingsModal") closeSettingsModal();
+    });
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        closeModal();
+        closeSettingsModal();
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
